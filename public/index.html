@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JobBoard — Find work that fits</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-view="jobs"><span class="brand-mark">J</span> JobBoard</a>
+    <nav>
+      <button class="nav-link active" data-view="jobs">Find jobs</button>
+      <button class="nav-link protected candidate-only" data-view="candidate">My applications</button>
+      <button class="nav-link protected employer-only" data-view="employer">Employer dashboard</button>
+      <button class="nav-link protected admin-only" data-view="admin">Admin</button>
+    </nav>
+    <div id="accountArea"></div>
+  </header>
+
+  <main id="app"></main>
+
+  <dialog id="authDialog">
+    <button class="dialog-close" aria-label="Close">&times;</button>
+    <div class="auth-tabs">
+      <button class="active" data-auth-tab="login">Log in</button>
+      <button data-auth-tab="register">Register</button>
+    </div>
+    <form id="authForm">
+      <div id="registerFields" hidden>
+        <label>Name<input name="name"></label>
+        <label>Role
+          <select name="role"><option value="candidate">Candidate</option><option value="employer">Employer</option></select>
+        </label>
+        <label>Company name (employer)<input name="employerName"></label>
+      </div>
+      <label>Email<input name="email" type="email" required></label>
+      <label>Password<input name="password" type="password" minlength="6" required></label>
+      <p id="authError" class="error"></p>
+      <button class="primary" type="submit">Continue</button>
+    </form>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>
