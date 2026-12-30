@@ -32,6 +32,23 @@ notifications, and admin reporting screens.
 
 Set `JWT_SECRET` in `.env`. Resume uploads accept PDF, DOC, and DOCX files up to 5 MB.
 
+### Demo company and roles
+
+Populate the local SQLite database with the fictional **Northstar Digital** employer and
+six sample jobs spanning full-time, part-time, contract, and internship roles:
+
+```powershell
+npm.cmd run seed:demo
+```
+
+The seed is safe to rerun. Use the following local-only employer account to sign in and
+open the Employer dashboard:
+
+- Email: `demo.employer@northstar.example`
+- Password: `demo-password-123`
+
+This account and password are for local demonstration only; do not use them in production.
+
 ### Test
 
 ```powershell
